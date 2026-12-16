@@ -324,3 +324,15 @@ jobs:
       - name: Clean Unused Docker Images
         run: |
           docker image prune -f
+
+
+      - name: Debug Pinecone Secret Availability
+        env:
+          PINECONE_INDEX_NAME: ${{ secrets.PINECONE_INDEX_NAME }}
+        run: |
+          if [ -z "$PINECONE_INDEX_NAME" ]; then
+            echo "PINECONE_INDEX_NAME is EMPTY"
+            exit 1
+          else
+            echo "PINECONE_INDEX_NAME is AVAILABLE"
+          fi
